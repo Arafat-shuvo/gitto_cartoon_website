@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10101b">
+  <meta name="description" content="Discover comics, manga, webtoons, cartoon strips and digital comic archives from around the world.">
+  <title>PanelWorld — Global Comics Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" aria-label="PanelWorld home"><span class="brand-mark">P<span>!</span></span><span>panel<span class="brand-accent">world</span></span></a>
+  <nav><a href="#library">Explore</a><a href="#about">About</a></nav>
+  <a class="top-cta" href="#library">Open Library <span>↗</span></a>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="live-dot"></span> YOUR GLOBAL COMICS DESTINATION</div>
+      <h1>Worlds are waiting.<br><em>Turn the page.</em></h1>
+      <p>Discover comics, manga, webtoons and classic cartoon magazines from creators and publishers around the world — all in one place.</p>
+      <div class="hero-actions"><a class="button button-primary" href="#library">Explore the library <span>↓</span></a><a class="text-link" href="#about">How it works <span>↗</span></a></div>
+      <div class="hero-stats"><div><strong>30</strong><span>Reading destinations</span></div><div><strong>20+</strong><span>Countries & regions</span></div><div><strong>∞</strong><span>Stories to discover</span></div></div>
+    </div>
+    <div class="hero-art" aria-label="Illustrated comic book artwork">
+      <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+      <div class="comic-card card-back"><span>ISSUE Nº 08</span><b>THE<br>UNKNOWN</b><small>A NEW ADVENTURE</small></div>
+      <div class="comic-card card-front"><span class="burst">POW!</span><div class="comic-sun"></div><b>READ<br>BEYOND<br>REALITY</b><small>THE WORLD IS YOURS</small></div>
+      <div class="floating-tag tag-top">✦ 30 SOURCES</div><div class="floating-tag tag-bottom">READ YOUR WAY ↗</div>
+    </div>
+    <div class="hero-bottom">SCROLL TO DISCOVER <span>⌄</span></div>
+  </section>
+
+  <section class="library-section" id="library">
+    <div class="section-heading"><div><div class="eyebrow">THE COLLECTION</div><h2>Find your next <em>favorite.</em></h2><p>Thirty destinations. Countless universes. Pick a place to begin.</p></div><div class="collection-count"><strong id="result-count">30</strong><span>DESTINATIONS</span></div></div>
+    <div class="toolbar">
+      <label class="search-box"><span>⌕</span><input id="search" type="search" placeholder="Search title, country or genre..." autocomplete="off"><kbd>/</kbd></label>
+      <div class="filters" id="filters">
+        <button class="filter active" data-filter="All">All <span>30</span></button>
+        <button class="filter" data-filter="Classic">Classic archives</button>
+        <button class="filter" data-filter="Webcomics">Webcomics</button>
+        <button class="filter" data-filter="Manga">Manga & manhwa</button>
+        <button class="filter" data-filter="Publishers">Publishers</button>
+        <button class="filter" data-filter="Europe">European comics</button>
+      </div>
+    </div>
+    <div class="featured-label"><span class="label-line"></span> EXPLORE ALL DESTINATIONS <span class="label-line"></span></div>
+    <div class="card-grid" id="card-grid" aria-live="polite"></div>
+    <div class="empty-state" id="empty-state" hidden><span>◌</span><h3>No matches found</h3><p>Try another title, country or category.</p><button class="button button-outline" id="clear-search">Clear filters</button></div>
+    <p class="fine-print">Access varies by title and country. Some destinations offer free issues or episodes, while others provide previews, paid editions or library lending.</p>
+  </section>
+
+  <section class="reader-section" id="reader">
+    <div class="reader-heading"><div><div class="eyebrow">INSIDE PANELWORLD</div><h2>Read <em>right here.</em></h2><p>Choose a destination above and try its embedded reader. If the publisher blocks embedding, open its official site in a new tab.</p></div><div class="reader-icon">▤</div></div>
+    <div class="reader-shell" id="reader-shell">
+      <div class="reader-placeholder" id="reader-placeholder"><div class="reader-placeholder-icon">▤</div><h3>Your reading space</h3><p>Select <b>Read here</b> on a destination card to load its official website in this panel.</p><span class="reader-note">Some publishers prevent embedded viewing for security or licensing reasons.</span></div>
+      <div class="reader-active" id="reader-active" hidden><div class="reader-bar"><div><span class="reader-live"></span><strong id="reader-title">Reader</strong></div><div class="reader-controls"><a id="reader-external" href="#" target="_blank" rel="noopener noreferrer">Open official site ↗</a><button id="reader-close" aria-label="Close reader">✕</button></div></div><iframe id="reader-frame" title="Official comics website reader" referrerpolicy="strict-origin-when-cross-origin" loading="lazy" sandbox="allow-forms allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe><div class="frame-fallback">If the page does not load, <a id="fallback-link" href="#" target="_blank" rel="noopener noreferrer">open the official reading site in a new tab ↗</a>.</div></div>
+    </div>
+  </section>
+
+  <section class="about-section" id="about">
+    <div class="about-art"><div class="about-sticker">GOOD<br>STORIES<br>TRAVEL ✦</div><div class="about-lines">PANEL<br>AFTER<br>PANEL<span>...</span></div></div>
+    <div class="about-copy"><div class="eyebrow">A NOTE ABOUT READING</div><h2>One library.<br><em>A whole world.</em></h2><p>PanelWorld is a discovery hub that brings independent creators, official publishers, digital archives and comic-reading platforms together. We link to the original rights holders and reading services — we do not re-upload copyrighted magazines or comic books.</p><div class="about-points"><div><span>01</span><p><b>Discover globally</b><small>Explore comics from different countries, languages and traditions.</small></p></div><div><span>02</span><p><b>Read responsibly</b><small>Support creators by using official reading and purchase options.</small></p></div><div><span>03</span><p><b>Your choice</b><small>Use the in-page reader when supported, or visit the original site.</small></p></div></div></div>
+  </section>
+</main>
+<footer><a class="brand" href="#"><span class="brand-mark">P<span>!</span></span><span>panel<span class="brand-accent">world</span></span></a><p>Made for curious readers everywhere. <span>© <span id="year"></span> PanelWorld</span></p><a href="#top" id="back-top">BACK TO TOP ↑</a></footer>
+<script src="app.js"></script>
+</body></html>
