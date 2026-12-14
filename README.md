@@ -49,3 +49,16 @@ The **Read here** feature attempts to display the destination inside an iframe. 
 ## License
 
 The website code is provided under the MIT License. Names, logos, characters and comic content remain the property of their respective owners.
+
+### Check the destination directory
+
+After editing the destination array in `app.js`, run this from the repository
+root with Node.js 20 or later:
+
+```sh
+node scripts/check-destinations.cjs
+```
+
+The check compares categories with the filters in `index.html` and expects
+hexadecimal CSS colors. Invalid records produce a list of errors and exit
+code 1.
