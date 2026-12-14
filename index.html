@@ -11,12 +11,13 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
 <header class="topbar">
   <a class="brand" href="#" aria-label="PanelWorld home"><span class="brand-mark">P<span>!</span></span><span>panel<span class="brand-accent">world</span></span></a>
   <nav><a href="#library">Explore</a><a href="#about">About</a></nav>
   <a class="top-cta" href="#library">Open Library <span>↗</span></a>
 </header>
-<main>
+<main id="main-content">
   <section class="hero">
     <div class="hero-copy">
       <div class="eyebrow"><span class="live-dot"></span> YOUR GLOBAL COMICS DESTINATION</div>
@@ -39,12 +40,12 @@
     <div class="toolbar">
       <div class="search-box"><label for="search" aria-hidden="true">⌕</label><input id="search" type="search" placeholder="Search title, country or genre..." autocomplete="off" aria-label="Search title, country or genre"><button type="button" class="search-clear" id="reset-search" aria-label="Clear search" hidden>✕</button><kbd>/</kbd></div>
       <div class="filters" id="filters">
-        <button class="filter active" data-filter="All">All <span>30</span></button>
-        <button class="filter" data-filter="Classic">Classic archives</button>
-        <button class="filter" data-filter="Webcomics">Webcomics</button>
-        <button class="filter" data-filter="Manga">Manga & manhwa</button>
-        <button class="filter" data-filter="Publishers">Publishers</button>
-        <button class="filter" data-filter="Europe">European comics</button>
+        <button class="filter active" data-filter="All" aria-pressed="true">All <span>30</span></button>
+        <button class="filter" data-filter="Classic" aria-pressed="false">Classic archives</button>
+        <button class="filter" data-filter="Webcomics" aria-pressed="false">Webcomics</button>
+        <button class="filter" data-filter="Manga" aria-pressed="false">Manga & manhwa</button>
+        <button class="filter" data-filter="Publishers" aria-pressed="false">Publishers</button>
+        <button class="filter" data-filter="Europe" aria-pressed="false">European comics</button>
       </div>
     </div>
     <div class="featured-label"><span class="label-line"></span> EXPLORE ALL DESTINATIONS <span class="label-line"></span></div>
