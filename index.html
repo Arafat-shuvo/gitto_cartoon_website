@@ -38,7 +38,7 @@
     <div class="section-heading"><div><div class="eyebrow">THE COLLECTION</div><h2>Find your next <em>favorite.</em></h2><p>Thirty destinations. Countless universes. Pick a place to begin.</p></div><div class="collection-count"><strong id="result-count">30</strong><span>DESTINATIONS</span></div></div>
     <div class="toolbar">
       <div class="search-box"><label for="search" aria-hidden="true">⌕</label><input id="search" type="search" placeholder="Search title, country or genre..." autocomplete="off" aria-label="Search title, country or genre"><button type="button" class="search-clear" id="reset-search" aria-label="Clear search" hidden>✕</button><kbd>/</kbd></div>
-      <div class="filters" id="filters">
+      <div class="filters" id="filters" role="group" aria-label="Filter destinations by category">
         <button class="filter active" data-filter="All">All <span>30</span></button>
         <button class="filter" data-filter="Classic">Classic archives</button>
         <button class="filter" data-filter="Webcomics">Webcomics</button>
@@ -48,7 +48,8 @@
       </div>
     </div>
     <div class="featured-label"><span class="label-line"></span> EXPLORE ALL DESTINATIONS <span class="label-line"></span></div>
-    <div class="card-grid" id="card-grid" aria-live="polite"></div>
+    <div class="card-grid" id="card-grid"></div>
+    <p class="sr-only" id="results-announcement" role="status" aria-live="polite" aria-atomic="true"></p>
     <div class="empty-state" id="empty-state" hidden><span>◌</span><h3>No matches found</h3><p>Try another title, country or category.</p><button class="button button-outline" id="clear-search">Clear filters</button></div>
     <p class="fine-print">Access varies by title and country. Some destinations offer free issues or episodes, while others provide previews, paid editions or library lending.</p>
   </section>
