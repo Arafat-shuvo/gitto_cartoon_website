@@ -31,7 +31,7 @@ const destinations = [
 {id:30,name:"Amar Chitra Katha",country:"India",flag:"🇮🇳",category:"Publishers",type:"Indian comic publisher",access:"Selected stories + paid",url:"https://www.amarchitrakatha.com/",description:"Indian illustrated stories, mythology, history and classic comic titles.",initials:"ACK",color:"#e8b66d"}
 ];
 
-const grid=document.getElementById("card-grid"), search=document.getElementById("search"), count=document.getElementById("result-count"), empty=document.getElementById("empty-state");
+const grid=document.getElementById("card-grid"), search=document.getElementById("search"), count=document.getElementById("result-count"), empty=document.getElementById("empty-state"), resetSearch=document.getElementById("reset-search");
 let activeFilter="All";
 function render(){
  const q=search.value.trim().toLowerCase();
@@ -44,6 +44,7 @@ function render(){
   <div class="card-actions"><button class="read-button" data-read="${d.id}">Read here ↗</button><a class="visit-button" href="${d.url}" target="_blank" rel="noopener noreferrer">Visit website ↗</a></div>
  </article>`).join("");
  empty.hidden=list.length!==0;grid.hidden=list.length===0;
+ resetSearch.hidden=search.value.length===0;
  document.querySelectorAll("[data-read]").forEach(b=>b.addEventListener("click",()=>openReader(Number(b.dataset.read))));
 }
 function openReader(id){
@@ -58,6 +59,7 @@ function openReader(id){
 }
 document.getElementById("filters").addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;activeFilter=b.dataset.filter;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));render()});
 search.addEventListener("input",render);
+resetSearch.addEventListener("click",()=>{search.value="";render();search.focus()});
 document.getElementById("clear-search").addEventListener("click",()=>{search.value="";activeFilter="All";document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x.dataset.filter==="All"));render()});
 document.getElementById("reader-close").addEventListener("click",()=>{document.getElementById("reader-active").hidden=true;document.getElementById("reader-placeholder").hidden=false;document.getElementById("reader-frame").src="about:blank"});
 document.addEventListener("keydown",e=>{if(e.key==="/"&&document.activeElement!==search&&document.activeElement.tagName!=="INPUT"){e.preventDefault();search.focus()}if(e.key==="Escape"&&!document.getElementById("reader-active").hidden)document.getElementById("reader-close").click()});
