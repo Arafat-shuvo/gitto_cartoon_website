@@ -37,6 +37,7 @@ function render(){
  const q=search.value.trim().toLowerCase();
  const list=destinations.filter(d=>(activeFilter==="All"||d.category===activeFilter)&&[d.name,d.country,d.description,d.type,d.access].join(" ").toLowerCase().includes(q));
  count.textContent=list.length;
+ document.getElementById("results-announcement").textContent=`${list.length} ${list.length===1?"destination":"destinations"} found.`;
  grid.innerHTML=list.map(d=>`<article class="destination-card">
   <div class="card-top"><div class="site-icon" style="--icon:${d.color}">${d.initials}</div><span class="country">${d.flag} ${d.country}</span></div>
   <h3>${d.name}</h3><p class="description">${d.description}</p>
