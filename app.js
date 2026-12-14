@@ -52,6 +52,7 @@ function openReader(id){
  document.getElementById("reader-placeholder").hidden=true;
  document.getElementById("reader-active").hidden=false;
  document.getElementById("reader-title").textContent=d.name;
+ document.getElementById("reader-status").textContent=`Opening ${d.name}. If the panel remains blank, the publisher may block embedded viewing; use the official-site link above.`;
  document.getElementById("reader-external").href=d.url;
  document.getElementById("fallback-link").href=d.url;
  const frame=document.getElementById("reader-frame");frame.src=d.url;
@@ -61,7 +62,7 @@ document.getElementById("filters").addEventListener("click",e=>{const b=e.target
 search.addEventListener("input",render);
 resetSearch.addEventListener("click",()=>{search.value="";render();search.focus()});
 document.getElementById("clear-search").addEventListener("click",()=>{search.value="";activeFilter="All";document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x.dataset.filter==="All"));render()});
-document.getElementById("reader-close").addEventListener("click",()=>{document.getElementById("reader-active").hidden=true;document.getElementById("reader-placeholder").hidden=false;document.getElementById("reader-frame").src="about:blank"});
+document.getElementById("reader-close").addEventListener("click",()=>{document.getElementById("reader-active").hidden=true;document.getElementById("reader-placeholder").hidden=false;document.getElementById("reader-frame").src="about:blank";document.getElementById("reader-external").href="#";document.getElementById("fallback-link").href="#";document.getElementById("reader-title").textContent="Reader";document.getElementById("reader-status").textContent="Select a destination to open its official website here."});
 document.addEventListener("keydown",e=>{if(e.key==="/"&&document.activeElement!==search&&document.activeElement.tagName!=="INPUT"){e.preventDefault();search.focus()}if(e.key==="Escape"&&!document.getElementById("reader-active").hidden)document.getElementById("reader-close").click()});
 document.getElementById("year").textContent=new Date().getFullYear();
 render();
