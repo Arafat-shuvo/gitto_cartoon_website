@@ -62,3 +62,9 @@ node scripts/check-destinations.cjs
 The check compares categories with the filters in `index.html` and expects
 hexadecimal CSS colors. Invalid records produce a list of errors and exit
 code 1.
+
+Run the standalone validator tests after editing the checker:
+
+```sh
+node --test scripts/check-destinations.test.cjs
+```

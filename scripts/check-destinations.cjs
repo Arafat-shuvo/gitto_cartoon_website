@@ -25,7 +25,7 @@ for (const [index, entry] of destinations.entries()) {
     errors.push(`${label}: must be an object`);
     continue;
   }
-  if (!Number.isFinite(entry.id)) errors.push(`${label}: id must be numeric`);
+  if (!Number.isInteger(entry.id) || entry.id <= 0) errors.push(`${label}: id must be a positive integer`);
   else if (ids.has(entry.id)) errors.push(`${label}: duplicate id ${entry.id}`);
   else ids.add(entry.id);
 
