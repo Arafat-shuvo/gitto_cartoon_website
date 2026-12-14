@@ -57,7 +57,7 @@ function openReader(id){
  const frame=document.getElementById("reader-frame");frame.src=d.url;
  document.getElementById("reader").scrollIntoView({behavior:"smooth"});
 }
-document.getElementById("filters").addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;activeFilter=b.dataset.filter;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));render()});
+document.getElementById("filters").addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;activeFilter=b.dataset.filter;document.querySelectorAll(".filter").forEach(x=>{const selected=x===b;x.classList.toggle("active",selected);x.setAttribute("aria-pressed",String(selected))});render()});
 search.addEventListener("input",render);
 resetSearch.addEventListener("click",()=>{search.value="";render();search.focus()});
 document.getElementById("clear-search").addEventListener("click",()=>{search.value="";activeFilter="All";document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x.dataset.filter==="All"));render()});
