@@ -49,3 +49,18 @@ The **Read here** feature attempts to display the destination inside an iframe. 
 ## License
 
 The website code is provided under the MIT License. Names, logos, characters and comic content remain the property of their respective owners.
+
+
+## Automated browser tests
+
+The Playwright suite covers the destination directory, search, category filters, empty state, embedded-reader open/close behavior, and horizontal overflow at common viewport widths.
+
+Requirements: Node.js 20+, npm, and Python 3.
+
+```bash
+npm install
+npx playwright install chromium
+npm test
+```
+
+The test configuration starts a local Python static server automatically at `http://127.0.0.1:4173`. No application framework or backend is required.
