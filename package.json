@@ -1,0 +1,12 @@
+{
+  "name": "panelworld",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Static comics discovery directory",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.0"
+  }
+}
