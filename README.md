@@ -49,3 +49,18 @@ The **Read here** feature attempts to display the destination inside an iframe. 
 ## License
 
 The website code is provided under the MIT License. Names, logos, characters and comic content remain the property of their respective owners.
+
+
+## Responsive manual QA checklist
+
+Before merging layout changes, check the page at **320px, 360px, 390px, 768px, and 1280px** wide.
+
+- [ ] No unintended horizontal page scrolling at any viewport.
+- [ ] Header links and the Open Library action remain visible and usable.
+- [ ] Hero heading, artwork, and statistics do not overlap.
+- [ ] Search field and every filter chip remain reachable.
+- [ ] Destination names, descriptions, and action links do not overflow their cards.
+- [ ] Reader title, official-site link, and close control remain reachable.
+- [ ] Footer content wraps without overlap.
+
+Use browser developer tools to inspect each viewport and verify keyboard focus remains visible while navigating interactive controls.
